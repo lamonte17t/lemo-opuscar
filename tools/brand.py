@@ -205,6 +205,9 @@ def cmd_susun(a):
         baca = len(re.sub(r'\s', '', L.get('layar') or L['teks'])) / 15 + 1.5 + .5   # aturan readcheck + waktu animasi masuk
         need = max(baca, vd + .6, 1.8) + (1.5 if L['peran'] == 'cta' else 0)
         dur = math.ceil(need / beat - 1e-6) * beat   # potongan selalu jatuh di ketukan
+        if L.get('ketukan'):   # panjang yang ditetapkan sutradara, dalam ketukan
+            dur = L['ketukan'] * beat
+            if dur < vd + .3: die(f"{L['id']}: {L['ketukan']} ketukan ({dur:.2f} dtk) lebih pendek dari narasi ({vd:.2f} dtk)")
         out.append(dict(L, t0=round(t, 4), t1=round(t + dur, 4), suara=str(v.relative_to(d)) if v else '', vd=round(vd, 3))); t += dur
     wj(d / 'out' / 'timeline.json', dict(dur=round(t, 4), beat=beat, baris=out))
     wj(d / 'out' / 'cues.json', [dict(t0=L['t0'] + .1, t1=min(L['t1'] - .05, L['t0'] + max(L['vd'] + .7, L['t1'] - L['t0'] - .05)), text=lines2(L['teks'])) for L in out])

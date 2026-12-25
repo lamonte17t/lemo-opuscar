@@ -23,7 +23,7 @@ sh films/stok-grosir/build.sh
 1. **Brief.** Tanya sekali: topik, style, kanal, bukti untuk angka, foto produk, sumber suara. Yang tidak dijawab memakai bawaan di bawah.
 2. **Proyek.** `baru` menyalin panduan brand, font (Google Fonts), warna dan naskah contoh ke `films/<proyek>/`.
 3. **Logo.** Unduh lewat konektor Drive (cari `BRAND INFO` → domain → LOGO), lalu pasang dengan `logo`. Pakai `--gelap` untuk versi di latar gelap. Logo tidak digambar ulang, diregangkan atau diganti warnanya. Belum ada file: laporkan.
-4. **Naskah.** Tiga hook, pilih satu. Sunting `naskah.json`: `teks` = narasi, `layar` = teks layar singkat (kosong = sama dengan narasi), `sumber` = bukti untuk angka atau klaim. Hook di layar maksimal sekitar 30 huruf agar selesai dibaca dalam 3–4 detik.
+4. **Naskah.** Tiga hook, pilih satu. Sunting `naskah.json`: `teks` = narasi, `layar` = teks layar singkat (kosong = sama dengan narasi), `sumber` = bukti untuk angka atau klaim, `ketukan` = panjang adegan dalam ketukan (opsional; bawaan dihitung dari narasi dan waktu baca). Hook di layar maksimal sekitar 30 huruf agar selesai dibaca dalam 3–4 detik.
 5. **Film.** `index.html` bawaan hanya **animatik** untuk mengunci naskah dan waktu. Untuk film jadi, tulis `TREATMENT.md`, lalu ganti isi `#panggung` dan `gambar(t)` dengan dunia visual dari `STYLE.md`. Animatik boleh dikirim apa adanya hanya bila user meminta draf cepat; sebutkan bahwa itu animatik.
 6. **Periksa.** `build.sh` menutup dengan `periksa` dan menulis `PERIKSA.md`. Jangan menyerahkan hasil TAHAN atau REVISI tanpa menyebutkan alasannya. Lihat juga lembar kontak `out/kontak.jpg`; pemeriksaan otomatis tidak menilai visual, produk, talent atau musik.
 
