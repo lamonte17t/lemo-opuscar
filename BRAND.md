@@ -39,7 +39,7 @@ sh films/stok-grosir/build.sh
 | Domain dalam narasi | Dibaca "dot" (otomatis di `out/lines.json`, field `say`); teks layar memakai domain asli |
 | Nama file | `YYYY-MM-DD_domain_topik_kanal_v01_DRAF.mp4`; status, versi dan tanggal diubah di `brand.json` |
 
-**Suara.** Simpan sebagai `voices/<id>.wav` atau `.mp3`. Pilihannya: rekaman sendiri; ElevenLabs lewat konektor (memakai kredit user, kirim teks `say`); atau `SUARA=edge` (edge-tts, suara `id-ID-GadisNeural` / `id-ID-ArdiNeural`, butuh akses ke `speech.platform.bing.com`, dan ketentuan komersialnya harus dicek). Kokoro tidak punya suara Indonesia. Untuk `asr_check.py`, pakai `--lang id`. Tulis sumber suara di `CREDITS`.
+**Suara.** Simpan sebagai `voices/<id>.wav` atau `.mp3`. Pilihannya: rekaman sendiri; ElevenLabs lewat konektor (memakai kredit user, kirim teks `say`); atau `SUARA=edge` (edge-tts, suara `id-ID-GadisNeural` / `id-ID-ArdiNeural`, butuh akses ke `speech.platform.bing.com`, dan ketentuan komersialnya harus dicek). Kokoro tidak punya suara Indonesia. ElevenLabs yang sudah teruji di alur ini: model `eleven_v4`, suara Saza (`qslYR2r25wG4TMeLjFkY`, perempuan, Indonesia), satu panggilan dan satu take per baris; unduh lewat `fallback_download_url` bila host utama diblokir, lalu cek pelafalan dengan `creative_transcribe_audio` pada node suaranya. Untuk `asr_check.py`, pakai `--lang id`. Tulis sumber suara di `CREDITS`.
 
 ## Menggabungkan style dan brand
 
