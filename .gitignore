@@ -138,3 +138,7 @@ styles/*/demo/stills/*_v1*
 
 # isometric-picture-book: the character list its font subset step writes
 styles/isometric-picture-book/demo/tools/chars.txt
+
+# Data brand (privat) dan biner lokal: tidak pernah masuk repo publik ini (BRAND.md)
+/.brand/
+/.tools/

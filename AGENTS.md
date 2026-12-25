@@ -7,6 +7,7 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 | Any request: first see the user's own styles; no request yet: offer the ways in | **Start** below |
 | A film about the user's topic (the normal case) | **Style and story**, **Workflow** below |
 | "Which styles are there?" / no style chosen | **Finding the style** below |
+| A film or video for lamonte.id or another brand of the group (the owner's normal case in this fork) | [`BRAND.md`](BRAND.md), then **Workflow** below |
 | Directing: story, sound, rhythm, camera, maps, checks, delivery | [`DIRECTOR.md`](DIRECTOR.md) |
 | Building: install, pages, voice, music, mix | [`TECHNIQUE.md`](TECHNIQUE.md) |
 | Tool commands and flags | [`core/README.md`](core/README.md) |
@@ -17,6 +18,7 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 
 ## Start
 
+- **This fork belongs to Lamonte.** Talk in Indonesian by default and skip the language question. When a brand or its domain is named, read [`BRAND.md`](BRAND.md) first: where it differs from the guides (size, frame rate, palette, type, claims, file names), it wins. **Never commit brand data** (`brand.md`, logos, claims, KPIs): this repository is public.
 - **Their own styles first.** If `~/lemo-my-styles/README.md` exists, read it: it lists every style the user has saved, wherever it's kept, and their own styles ([`MY-STYLES.md`](MY-STYLES.md)) count like library styles. When they name a style, look there first, then in the library.
 - **Their language.** Talk to them in the language they write in. When they started the skill without writing anything, your first question is always the language, even when their settings, memory or earlier messages suggest one: the `AskUserQuestion` tool, a question of its own headed "Language 语言" with two options, 中文 and English (the tool adds Other, where they type any other language). Use it from then on, and as the film's default language.
 - **No request yet** (they only started the skill, or said hello): offer the ways in with one question, using the `AskUserQuestion` tool, in their language, with the first as the recommended one:

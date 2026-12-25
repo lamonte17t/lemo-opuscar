@@ -1,0 +1,67 @@
+<!doctype html><html lang="id"><meta charset="utf-8">
+<!-- Animatik brand: teks, warna, font, logo dan waktu dari naskah.json + brand.json. Titik awal, bukan film jadi:
+     ganti isi <div id="panggung"> dan gambar(t) dengan dunia visual dari STYLE.md yang dipilih; sisanya (waktu, subtitle, zona aman, kartu akhir) tetap terpakai.
+     ?aman=1 menampilkan zona yang tertutup tombol aplikasi. -->
+<link rel="stylesheet" href="brand.css">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);position:relative}
+#panggung,.layar{position:absolute;inset:0}
+.layar{display:none}.layar.hook{background:var(--accent);color:var(--on-accent)}
+.judul{position:absolute;left:72px;width:850px;top:50%;font:900 92px/1.12 var(--judul);letter-spacing:-.015em}
+.cta .judul{top:auto;bottom:900px;font-size:76px}
+.kata{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .16em;margin-bottom:-.12em}.kata>span{display:inline-block}
+.garis{position:absolute;left:72px;height:14px;background:var(--accent);transform-origin:0 50%}
+.hook .garis{background:var(--on-accent)}
+.logo{position:absolute;left:72px;top:1090px}.domain{position:absolute;left:72px;top:1240px;font:700 52px var(--isi)}
+#sub{position:absolute;left:72px;width:850px;bottom:440px;font:700 44px/1.3 var(--isi);white-space:pre-line}#sub span{background:var(--ink);color:var(--bg);padding:.1em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#tahan{position:absolute;left:72px;top:230px;font:700 34px sans-serif;border:4px solid;background:var(--bg);color:var(--ink);padding:10px 18px;display:none}
+#aman{display:none;position:absolute;inset:0;border:solid rgba(255,0,0,.35);border-width:220px 140px 420px 60px}
+</style>
+<body><div id="panggung"></div><div id="sub"></div><div id="tahan">DRAF INTERNAL</div><div id="aman"></div>
+<script type="module">
+const j = f => fetch(f).then(r => { if (!r.ok) throw Error(f + ' tidak ada: jalankan build.sh atau tools/brand.py susun'); return r.json(); });
+const [B, T] = await Promise.all([j('brand.json'), j('out/timeline.json')]);
+const $ = s => document.querySelector(s), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), out = x => 1 - (1 - cl(x)) ** 4;
+const el = (c, p, tag = 'div') => { const e = document.createElement(tag); e.className = c; p.append(e); return e; };
+if (B.tahan) $('#tahan').style.display = 'block';
+if (new URLSearchParams(location.search).get('aman')) $('#aman').style.display = 'block';
+
+const bgHex = B.warna.bg, terang = parseInt(bgHex.slice(1, 3), 16) + parseInt(bgHex.slice(3, 5), 16) + parseInt(bgHex.slice(5), 16) > 380;
+const src = (B.logo || {})[terang ? 'terang' : 'gelap'];
+const layar = T.baris.map(L => {
+  const e = el('layar ' + L.peran, $('#panggung')), h = el('judul', e), kata = [];
+  for (const w of (L.layar || L.teks).split(/\s+/)) { const k = el('kata', h, 'span'), s = document.createElement('span'); s.textContent = w; k.append(s); h.append(' '); kata.push(s); }
+  const g = el('garis', e); let logo = null, dom = null;
+  if (L.peran === 'cta') { if (src) { logo = el('logo', e, 'img'); logo.src = src; } dom = el('domain', e); dom.textContent = B.domain; }
+  return { L, e, h, g, kata, logo, dom };
+});
+await document.fonts.ready;
+await Promise.all([...document.fonts].map(f => f.load()));
+await Promise.all(layar.filter(s => s.logo).map(s => s.logo.decode()));
+// tata letak sekali di awal: judul muat zona aman, logo tidak diregangkan
+for (const s of layar) {
+  s.e.style.display = 'block';
+  for (let px = parseFloat(getComputedStyle(s.h).fontSize); s.h.offsetHeight > 640 && px > 48; px -= 4) s.h.style.fontSize = px + 'px';
+  if (s.L.peran !== 'cta') s.h.style.top = Math.round(900 - s.h.offsetHeight / 2) + 'px';
+  const r = s.h.getBoundingClientRect(); s.box = { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom };
+  s.g.style.top = r.bottom + 36 + 'px'; s.g.style.width = Math.min(r.width, 420) + 'px';
+  if (s.logo) { const k = Math.min(520 / s.logo.naturalWidth, 130 / s.logo.naturalHeight, 1.5); s.logo.style.width = s.logo.naturalWidth * k + 'px'; }
+  s.e.style.display = 'none';
+}
+const di = t => { let i = T.baris.findIndex(L => t < L.t1); return i < 0 ? T.baris.length - 1 : i; };
+function gambar(t) {
+  const i = di(t);
+  layar.forEach((s, k) => s.e.style.display = k === i ? 'block' : 'none');
+  const s = layar[i], u = t - s.L.t0, d = s.L.t1 - s.L.t0;
+  s.kata.forEach((k, n) => k.style.transform = `translateY(${i ? (1 - out((u - n * .03) / .42)) * 115 : 0}%)`);   // layar pertama langsung utuh: sampul dan 3 detik awal terbaca
+  s.h.style.transform = `translateY(${-10 * u / d}px)`;
+  s.g.style.transform = `scaleX(${out((u - .25) / .6)})`;
+  for (const x of [s.logo, s.dom]) if (x) { x.style.opacity = cl((u - .5) / .25); x.style.transform = `translateY(${(1 - out((u - .5) / .5)) * 40}px)`; }
+  const sub = $('#sub'); sub.textContent = '';
+  if (s.L.layar) el('', sub, 'span').textContent = s.L.teks;   // teks layar berbeda dari narasi -> narasi tampil sebagai subtitle
+}
+window.DUR = T.dur; window.render = gambar;
+window.EV = T.baris.flatMap(L => [{ t: L.t0, type: 'potong' }, ...(L.peran === 'cta' ? [{ t: L.t0 + .5, type: 'logo' }] : [])]);
+window.TEXTS = t => { const s = layar[di(t)]; return t - s.L.t0 < .12 ? [] : [{ id: s.L.id, text: s.L.layar || s.L.teks, ...s.box, y0: s.box.y0 - 10 }]; };
+gambar(0); window.READY = true;
+</script></body></html>

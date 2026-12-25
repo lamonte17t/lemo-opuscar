@@ -21,6 +21,10 @@
 >
 > **Built for Claude.** Claude Fable, Opus and Sonnet all work; set effort to **high** (in Claude Code, type `/effort high`). Other models may not reproduce the styles well, so use them with care.
 
+## Lamonte: konten brand
+
+Fork ini disiapkan untuk membuat video lamonte.id dan brand lain di grupnya. Cukup minta: *"Buat Reels lamonte.id tentang cara memilih stok grosir, gaya Swiss Motion"*. Panduan: [`BRAND.md`](BRAND.md).
+
 ## 🆕 New
 
 - **2026-11-26** · **20,000 stars, thank you!** A new thank-you film, *Twenty Thousand Dominoes*: one domino for every star, built in Blender from Python. [Watch it ↓](#thank-you-for-every-star)
