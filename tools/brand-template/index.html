@@ -53,7 +53,7 @@ function gambar(t) {
   const i = di(t);
   layar.forEach((s, k) => s.e.style.display = k === i ? 'block' : 'none');
   const s = layar[i], u = t - s.L.t0, d = s.L.t1 - s.L.t0;
-  s.kata.forEach((k, n) => k.style.transform = `translateY(${i ? (1 - out((u - n * .03) / .42)) * 115 : 0}%)`);   // layar pertama langsung utuh: sampul dan 3 detik awal terbaca
+  s.kata.forEach((k, n) => k.style.transform = `translateY(${i ? (1 - out((u + .1 - n * .03) / .42)) * 115 : 0}%)`);   // layar pertama langsung utuh: sampul dan 3 detik awal terbaca; u + .1: tidak ada bingkai kosong setelah potongan
   s.h.style.transform = `translateY(${-10 * u / d}px)`;
   s.g.style.transform = `scaleX(${out((u - .25) / .6)})`;
   for (const x of [s.logo, s.dom]) if (x) { x.style.opacity = cl((u - .5) / .25); x.style.transform = `translateY(${(1 - out((u - .5) / .5)) * 40}px)`; }
