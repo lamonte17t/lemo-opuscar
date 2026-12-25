@@ -246,8 +246,8 @@ def cmd_periksa(a):
     css = (d / 'brand.css').read_text('utf-8'); miss = [f for f in b['fonts'] if f"font-family:'{f}'" not in css]
     add('REVISI' if miss or not b['fonts'] else 'LULUS', 'Font', 'tidak tersedia: ' + (', '.join(miss) or 'font resmi belum ada') if miss or not b['fonts'] else ', '.join(b['fonts']))
     ok = set(b['palet']) | set(b['warna'].values()) | {'#FFFFFF', '#000000'}
-    asing = sorted({h.upper() for f in d.glob('*.html') for h in re.findall(r'#[0-9A-Fa-f]{6}\b', f.read_text('utf-8'))} - ok)
-    add('REVISI' if asing else 'LULUS', 'Palet', 'di luar palet: ' + ', '.join(asing) if asing else 'sesuai')
+    asing = sorted({h.upper() for f in [*d.glob('*.html'), *d.glob('*.js')] for h in re.findall(r'#[0-9A-Fa-f]{6}\b', f.read_text('utf-8'))} - ok)
+    add('REVISI' if asing else 'LULUS', 'Palet', f'{len(asing)} warna di luar palet (untuk ilustrasi, PIC yang memutuskan): ' + ', '.join(asing[:12]) if asing else 'sesuai')
     cred = (d / 'CREDITS').read_text('utf-8') if (d / 'CREDITS').exists() else ''
     add('REVISI' if not cred or ('[isi' in cred and any(voice(d, L['id']) for L in n['baris'])) else 'LULUS', 'Hak pakai', 'CREDITS')
     mp4 = d / (film_name(b) + '.mp4')
